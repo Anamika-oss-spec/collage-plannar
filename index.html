@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>College Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p id="date"></p>
+    <h1 id="greeting">College Planner</h1>
+    <div id="stats"></div>
+    <button id="sync">📅 Update Google Calendar</button>
+    <p id="status" role="status"></p>
+  </header>
+  <p id="warning" hidden></p>
+  <nav>
+    <button data-tab="today" class="active"><span aria-hidden="true">☀️</span>Today</button>
+    <button data-tab="add-view"><span aria-hidden="true">➕</span>Add</button>
+    <button data-tab="week"><span aria-hidden="true">🗓️</span>Week</button>
+    <button data-tab="progress"><span aria-hidden="true">📈</span>Progress</button>
+    <button data-tab="settings"><span aria-hidden="true">⚙️</span>Settings</button>
+  </nav>
+  <main>
+    <div id="today"><div id="today-list"></div></div>
+
+    <div id="add-view" hidden>
+      <form id="add">
+        <label>Name <input name="title" required placeholder="Signals exam"></label>
+        <label>How is it scheduled?
+          <select name="type">
+            <option value="deadline">Deadline work (exam, hackathon)</option>
+            <option value="fixed">Fixed time (class, meeting)</option>
+            <option value="goal">Weekly goal (research reading)</option>
+          </select>
+        </label>
+        <label>Category
+          <select name="category">
+            <option>exam</option><option>hackathon</option><option>research</option>
+            <option>club</option><option>college</option><option>class</option>
+          </select>
+        </label>
+        <label data-for="deadline">Due date <input type="date" name="due" required></label>
+        <label data-for="deadline goal">Hours needed (per week for a goal) <input type="number" name="hours" min="0.5" step="0.5" required></label>
+        <label data-for="fixed">Date (first one, if weekly) <input type="date" name="date" required></label>
+        <label data-for="fixed">Starts <input type="time" name="start" required></label>
+        <label data-for="fixed">Ends <input type="time" name="end" required></label>
+        <label data-for="fixed" class="chip"><input type="checkbox" name="weekly"> Repeats every week</label>
+        <button>Add</button>
+      </form>
+      <div id="items"></div>
+    </div>
+
+    <div id="week" hidden><div id="week-list"></div></div>
+    <div id="progress" hidden><div id="progress-list"></div></div>
+
+    <div id="settings" hidden>
+      <form id="settings-form">
+        <label>Wake up <input type="time" name="wake" required></label>
+        <label>Sleep <input type="time" name="sleep" required></label>
+        <label>College starts <input type="time" name="collegeStart" required></label>
+        <label>College ends <input type="time" name="collegeEnd" required></label>
+        <fieldset id="collegeDays"><legend>College days</legend></fieldset>
+        <fieldset id="daysOff"><legend>Days off from work sessions</legend></fieldset>
+        <label>Session length (minutes) <input type="number" name="session" min="15" max="180" required></label>
+        <label>Break (minutes) <input type="number" name="gap" min="0" max="60" required></label>
+        <label>Most work per day (hours) <input type="number" name="maxHours" min="1" max="14" step="0.5" required></label>
+      </form>
+    </div>
+  </main>
+  <script src="https://accounts.google.com/gsi/client" async></script>
+  <script src="config.js"></script>
+  <script src="planner.js"></script>
+  <script src="calendar.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
+
